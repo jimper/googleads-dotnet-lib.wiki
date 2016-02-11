@@ -17,7 +17,6 @@ If your application manages only one Advertiser account (or a hierarchy of Adver
 
 If you manage multiple unrelated AdWords accounts, then you need to build OAuth2 sign-in flow into your application as part of adding OAuth2 support for your application.
 
-
 1. Configure the following keys in your App.config / Web.config.
 
 ```XML
