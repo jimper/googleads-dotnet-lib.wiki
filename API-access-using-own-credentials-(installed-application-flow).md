@@ -9,7 +9,7 @@ Follow the steps for the product you're using to generate a **client ID and secr
 
 ### Step 2 - Setting up the client library
 
-#### Adding OAuth2 support for your application (single login)
+##### Adding OAuth2 support for your application (single login)
 
 If your application manages only one Advertiser account (or a hierarchy of Advertiser accounts all linked under a single master MCC), then you don’t need to build OAuth2 flow into your application. You can instead use a utility named `OAuth2TokenGenerator.exe` to generate the necessary OAuth2 configuration. Refer to [this wiki article](/googleads/googleads-dotnet-lib/wiki/Using-OAuthTokenGenerator) for generating OAuth2 configuration using `OAuth2TokenGenerator`.
 
