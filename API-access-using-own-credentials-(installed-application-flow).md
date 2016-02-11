@@ -27,7 +27,7 @@ If you manage multiple unrelated AdWords accounts, then you need to build OAuth2
 <add key="OAuth2Mode" value="APPLICATION" />
 ```
 
-1. You need to ask your users to open the Authorization Url in a web browser, authorize the application and provide the `authorizationCode`. The following code shows how this is done for a console application:
+1. Prompt your users to open the Authorization Url in a web browser, authorize the application and provide the `authorizationCode`. The following code shows how this is done for a console application:
 
 ```C#
 public class ConsoleExample {
