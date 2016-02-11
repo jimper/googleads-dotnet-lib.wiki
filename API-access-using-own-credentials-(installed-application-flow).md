@@ -19,44 +19,44 @@ If you manage multiple unrelated AdWords accounts, then you need to build OAuth2
 
 1. Configure the following keys in your App.config / Web.config.
 
-```XML
-<add key="AuthorizationMethod" value="OAuth2" />
-<add key="OAuth2ClientId" value="INSERT_OAUTH2_CLIENT_ID_HERE" />
-<add key="OAuth2ClientSecret" value="INSERT_OAUTH2_CLIENT_SECRET_HERE" />
-<add key="OAuth2Mode" value="APPLICATION" />
-```
+  ```XML
+  <add key="AuthorizationMethod" value="OAuth2" />
+  <add key="OAuth2ClientId" value="INSERT_OAUTH2_CLIENT_ID_HERE" />
+  <add key="OAuth2ClientSecret" value="INSERT_OAUTH2_CLIENT_SECRET_HERE" />
+  <add key="OAuth2Mode" value="APPLICATION" />
+  ```
 
 1. Prompt your users to open the Authorization Url in a web browser, authorize the application and provide the `authorizationCode`. The following code shows how this is done for a console application:
 
-```C#
-public class ConsoleExample {
-  static void Main(string[] args) {
-    AdWordsUser user = new AdWordsUser();
-    DoAuth2Authorization(user);
+  ```C#
+  public class ConsoleExample {
+    static void Main(string[] args) {
+      AdWordsUser user = new AdWordsUser();
+      DoAuth2Authorization(user);
        
-    // Make your API calls.
-  }
+      // Make your API calls.
+    }
 
-  private static void DoAuth2Authorization(AdWordsUser user) {
-    // Since we are using a console application, set the callback url to null.
-    user.Config.OAuth2RedirectUri = null;
-    AdsOAuthProviderForApplications oAuth2Provider =
-        (user.OAuthProvider as AdsOAuthProviderForApplications);
-    // Get the authorization url.
-    string authorizationUrl = oAuth2Provider.GetAuthorizationUrl();
-    Console.WriteLine("Open a fresh web browser and navigate to \n\n{0}\n\n. You will be " +
-        "prompted to login and then authorize this application to make calls to the " +
-        "AdWords API. Once approved, you will be presented with an authorization code.",
-        authorizationUrl);
-
-    // Accept the OAuth2 authorization code from the user.
-    Console.Write("Enter the authorization code :");
-    string authorizationCode = Console.ReadLine();
+    private static void DoAuth2Authorization(AdWordsUser user) {
+      // Since we are using a console application, set the callback url to null.
+      user.Config.OAuth2RedirectUri = null;
+      AdsOAuthProviderForApplications oAuth2Provider =
+          (user.OAuthProvider as AdsOAuthProviderForApplications);
+      // Get the authorization url.
+      string authorizationUrl = oAuth2Provider.GetAuthorizationUrl();
+      Console.WriteLine("Open a fresh web browser and navigate to \n\n{0}\n\n. You will be " +
+          "prompted to login and then authorize this application to make calls to the " +
+          "AdWords API. Once approved, you will be presented with an authorization code.",
+          authorizationUrl);
   
-    // Fetch the access and refresh tokens.
-    oAuth2Provider.FetchAccessAndRefreshTokens(authorizationCode);
+      // Accept the OAuth2 authorization code from the user.
+      Console.Write("Enter the authorization code :");
+      string authorizationCode = Console.ReadLine();
+  
+      // Fetch the access and refresh tokens.
+      oAuth2Provider.FetchAccessAndRefreshTokens(authorizationCode);
+    }
   }
-}
-```
+  ```
 
-If you don’t want your users to leave your application, you could embed a `WebBrowser` in your application to capture the OAuth2 `authorizationCode`.  You can refer to the source code for `OAuth2TokenGenerator` application for a code example.
+  If you don’t want your users to leave your application, you could embed a `WebBrowser` in your application to   capture the OAuth2 `authorizationCode`.  You can refer to the source code for `OAuth2TokenGenerator` application for a code example.
